@@ -1,0 +1,604 @@
+
+ /* Style général 
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #000000;
+}
+
+/* Titre principal demandé dans l'exercice 
+.titre_principal {
+    color: rgb(0, 0, 0);
+    font-size: 40px;
+}
+
+header {
+    background-color: #aa4979;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+header p {
+    color: white;
+    font-size: 18px;
+}
+
+ Menu 
+nav {
+    background-color: #333;
+    text-align: center;
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 20px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: rgb(0, 153, 255);
+}
+
+ Contenu 
+main {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+section {
+    background-color: white;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.986);
+}
+
+h2 {
+    color: #222;
+}
+
+ Bouton 
+button {
+    background-color: rgb(255, 0, 140);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: darkred;
+}
+
+ Pied de page 
+footer {
+    background-color: #000000;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+body.dark {
+    background-color: #181818;
+    color: white;
+}
+
+body.dark section {
+    background-color: #292929;
+}
+
+body.dark h2 {
+    color: white;
+}
+
+body.dark nav {
+    background-color: #111;
+} */
+
+
+
+
+
+
+
+
+
+
+
+/* ================= GENERAL ================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #222;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+
+/* ================= HEADER ================= */
+
+header {
+    background: linear-gradient(
+        135deg,
+        #aa4979,
+        #7d2f59
+    );
+
+    color: white;
+    text-align: center;
+    padding: 90px 20px;
+}
+
+.header-content {
+    max-width: 900px;
+    margin: auto;
+}
+
+.petit-titre {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+header h1 {
+    font-size: 50px;
+    margin-bottom: 20px;
+}
+
+.description {
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+
+/* ================= BOUTONS ================= */
+
+.header-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.bouton {
+    display: inline-block;
+    background-color: #ff008c;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.bouton:hover {
+    background-color: #d60076;
+    transform: translateY(-3px);
+}
+
+.sombre {
+    background-color: #222;
+}
+
+.sombre:hover {
+    background-color: #000;
+}
+
+
+/* ================= NAVIGATION ================= */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background-color: #333;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 15px 30px;
+}
+
+.logo {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.menu {
+    display: flex;
+    gap: 25px;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    color: #0099ff;
+}
+
+.menu-button {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+
+/* ================= MAIN ================= */
+
+main {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+
+/* ================= SECTIONS ================= */
+
+.section {
+    background-color: white;
+    padding: 45px;
+    margin-bottom: 30px;
+    border-radius: 15px;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.08);
+
+    opacity: 0;
+    transform: translateY(40px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease,
+        background-color 0.3s;
+}
+
+.section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.section h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.section p {
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.sur-titre {
+    color: #aa4979;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+
+/* ================= A PROPOS ================= */
+
+.apropos-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.info-box {
+    background-color: #f7e8f0;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.info-box ul {
+    list-style: none;
+}
+
+.info-box li {
+    margin: 15px 0;
+}
+
+
+/* ================= COMPETENCES ================= */
+
+.competences {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.competence-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.barre {
+    width: 100%;
+    height: 15px;
+    background-color: #ddd;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progression {
+    height: 100%;
+    width: 0;
+    border-radius: 20px;
+    transition: width 1.5s ease;
+}
+
+.progression.html {
+    background-color: #e44d26;
+}
+
+.progression.css {
+    background-color: #264de4;
+}
+
+.progression.javascript {
+    background-color: #f7df1e;
+}
+
+
+/* ================= PROJETS ================= */
+
+.projets {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.projet {
+    padding: 25px;
+    background-color: #f7f7f7;
+    border-radius: 12px;
+
+    transition: 0.3s;
+}
+
+.projet:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.projet-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.projet h3 {
+    margin-bottom: 10px;
+}
+
+.tag {
+    display: inline-block;
+    background-color: #aa4979;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+
+/* ================= CONTACT ================= */
+
+.contact-box {
+    background-color: #f7e8f0;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 25px 0;
+}
+
+.contact-box a {
+    color: #aa4979;
+    font-weight: bold;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+form label {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+form input,
+form textarea {
+    width: 100%;
+    padding: 13px;
+
+    border: 2px solid #ddd;
+    border-radius: 7px;
+
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+
+    outline: none;
+}
+
+form input:focus,
+form textarea:focus {
+    border-color: #aa4979;
+}
+
+#formMessage {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+
+/* ================= RETOUR EN HAUT ================= */
+
+#topButton {
+    position: fixed;
+
+    right: 25px;
+    bottom: 25px;
+
+    width: 50px;
+    height: 50px;
+
+    border: none;
+    border-radius: 50%;
+
+    background-color: #aa4979;
+    color: white;
+
+    font-size: 25px;
+
+    cursor: pointer;
+
+    display: none;
+
+    z-index: 999;
+}
+
+#topButton:hover {
+    background-color: #7d2f59;
+}
+
+
+/* ================= FOOTER ================= */
+
+footer {
+    background-color: #111;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+footer p {
+    margin: 8px;
+}
+
+
+/* ================= MODE SOMBRE ================= */
+
+body.dark {
+    background-color: #151515;
+    color: white;
+}
+
+body.dark .section {
+    background-color: #242424;
+}
+
+body.dark .projet {
+    background-color: #303030;
+}
+
+body.dark .info-box,
+body.dark .contact-box {
+    background-color: #352530;
+}
+
+body.dark .barre {
+    background-color: #555;
+}
+
+body.dark form input,
+body.dark form textarea {
+    background-color: #333;
+    color: white;
+    border-color: #555;
+}
+
+body.dark h2,
+body.dark h3 {
+    color: white;
+}
+
+
+/* ================= TELEPHONE ================= */
+
+@media (max-width: 700px) {
+
+    header {
+        padding: 60px 20px;
+    }
+
+    header h1 {
+        font-size: 35px;
+    }
+
+    .description {
+        font-size: 17px;
+    }
+
+    nav {
+        padding: 15px 20px;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .menu {
+        display: none;
+
+        position: absolute;
+        top: 60px;
+        left: 0;
+
+        width: 100%;
+
+        background-color: #333;
+
+        flex-direction: column;
+        align-items: center;
+
+        padding: 20px;
+    }
+
+    .menu.active {
+        display: flex;
+    }
+
+    .section {
+        padding: 25px;
+    }
+
+    .section h2 {
+        font-size: 26px;
+    }
+
+    .apropos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .projets {
+        grid-template-columns: 1fr;
+    }
+}
+
